@@ -187,7 +187,7 @@ nav a.cur{opacity:1;text-decoration:underline;text-underline-offset:6px;text-dec
  .slider input::-moz-range-thumb{width:30px;height:30px}
  .gallery{gap:8px}.gallery figcaption{font-size:13px}
  .map{aspect-ratio:4/3}
- nav{padding-block:8px}nav a{padding-block:10px}
+ nav{padding-block:8px}
  details summary{padding-block:6px}
 }
 @media(max-width:760px){
@@ -289,7 +289,7 @@ details p{margin:10px 0 0;color:var(--soft)}
 footer.site{font-size:14px;color:var(--soft)}
 footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 @media(max-width:860px){.hero .wrap,.two,.book .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:16px;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}nav .wrap::-webkit-scrollbar{display:none}nav b{font-size:17px;white-space:nowrap}nav a{white-space:nowrap}nav .btn{order:-1;margin-left:0}.cols{grid-template-columns:minmax(0,1fr)}.facts strong{font-size:26px}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;gap:10px}nav a:not(.btn){display:none}nav b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}nav .lang{padding:6px 12px}.cols{grid-template-columns:minmax(0,1fr)}.facts strong{font-size:26px}}
 </style>
 </head>
 <body>
@@ -578,7 +578,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
   document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")hideLb();if(e.key==="ArrowRight")showLb(li+1);if(e.key==="ArrowLeft")showLb(li-1)});
   let tx=0;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)showLb(li+(d<0?1:-1))});
   const sticky=document.getElementById("stickywa");
-  if("IntersectionObserver" in window){new IntersectionObserver(es=>es.forEach(x=>sticky.classList.toggle("off",x.isIntersecting)),{threshold:.15}).observe(document.getElementById("book"));
+  if("IntersectionObserver" in window){const vis=new Set();const so=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));sticky.classList.toggle("off",vis.size>0)},{threshold:.15});so.observe(document.getElementById("book"));so.observe(document.querySelector(".cinema .cta"));
     const links=[...document.querySelectorAll("nav a[href^='#']")];const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
     links.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)io.observe(t)})}
   const today=new Date().toISOString().slice(0,10);document.getElementById("f-in").min=today;document.getElementById("f-out").min=today;
