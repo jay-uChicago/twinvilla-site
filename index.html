@@ -125,6 +125,40 @@ ul.tick li::before{content:"";position:absolute;left:0;top:.35em;width:16px;heig
 .room em.f{background:var(--durian);border-color:var(--durian)}
 @media(max-width:860px){.day{grid-template-columns:minmax(0,1fr)}.day li::after{display:none}.planner{grid-template-columns:minmax(0,1fr)}.roomgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cinema{min-height:auto;padding-top:clamp(200px,40vh,320px)}}
 @media(prefers-reduced-motion:reduce){.slides img{transition:none;animation:none!important}}
+html{scroll-behavior:smooth}
+section[id],header[id]{scroll-margin-top:70px}
+nav a.cur{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--durian)}
+.usp{padding:0 0 20px;overflow:hidden}
+.usp img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:16px}
+.usp h3,.usp p,.usp blockquote{margin-left:22px;margin-right:22px}
+.fac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.facg{background:var(--bg);border-radius:16px;padding:20px}
+.facg .ico{display:inline-flex;width:48px;height:48px;border-radius:12px;align-items:center;justify-content:center;background:color-mix(in srgb,var(--durian) 22%,transparent);color:var(--leaf);margin-bottom:12px}
+.facg h3{font-size:19px;margin-bottom:10px;color:var(--leaf)}
+.facg ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.facg li{padding-left:20px;position:relative}
+.facg li::before{content:"✓";position:absolute;left:0;color:var(--leaf);font-weight:800}
+.map{border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--panel);margin:8px 0 12px}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.maplinks{display:flex;gap:10px;flex-wrap:wrap}
+.btn.small{padding:9px 16px;min-height:42px;font-size:15px}
+#faq .btn.ghost{color:var(--ink)}
+.gallery figure{cursor:zoom-in}
+.gallery img{transition:transform .35s ease,filter .35s}
+.gallery figure:hover img{transform:scale(1.02);filter:brightness(1.05)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,15,11,.94);display:flex;align-items:center;justify-content:center;padding:16px}
+.lb[hidden]{display:none!important}
+.lb figure{margin:0;max-width:min(1200px,100%);text-align:center}
+.lb img{max-width:100%;max-height:80svh;border-radius:10px;object-fit:contain;margin:0 auto}
+.lb figcaption{color:#e9f2ec;font-size:15px;margin-top:10px}
+.lbx,.lbn{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:48px;height:48px;font-size:30px;line-height:1;cursor:pointer}
+.lbx{top:calc(16px + env(safe-area-inset-top,0px));right:16px}
+.lbp{left:12px}.lbnx{right:12px}
+.lbx:hover,.lbn:hover{background:rgba(255,255,255,.25)}
+.stickywa.off{opacity:0;pointer-events:none;transform:translateY(20px)}
+.stickywa{transition:opacity .25s,transform .25s}
+@media(max-width:860px){.fac{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.fac{grid-template-columns:minmax(0,1fr)}.lbn{top:auto;bottom:24px}}
 .proof{margin:18px 0 0;font-size:15px;opacity:.95;max-width:34em}
 .proof .stars{font-size:15px}
 .proof .who{opacity:.8;font-size:14px;white-space:nowrap}
@@ -165,7 +199,7 @@ details p{margin:10px 0 0;color:var(--soft)}
 footer.site{font-size:14px;color:var(--soft)}
 footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 @media(max-width:860px){.hero .wrap,.two,.book .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){nav a:not(.btn){display:none}.cols{grid-template-columns:minmax(0,1fr)}.facts strong{font-size:26px}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:16px;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}nav .wrap::-webkit-scrollbar{display:none}nav b{font-size:17px;white-space:nowrap}nav a{white-space:nowrap}nav .btn{order:-1;margin-left:0}.cols{grid-template-columns:minmax(0,1fr)}.facts strong{font-size:26px}}
 </style>
 </head>
 <body>
@@ -202,12 +236,12 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     <h2>Why groups pick Twin Villa</h2>
     <p class="sub">In their own words: what every guest so far has rated 5 stars for.</p>
     <div class="usps">
-      <div class="usp"><h3>Room for everyone, no squeeze</h3><p>A long hall, a function room and a 1-acre lawn, so a big group can spread out and still be together.</p><blockquote>"Our group of 27 pax had ample space to relax and never felt cramped."<footer>Airbnb guest, group of 27</footer></blockquote></div>
-      <div class="usp"><h3>A bathroom for every bedroom</h3><p>Six ensuite bedrooms plus three more toilets. No morning queue, and each family gets its own space.</p><blockquote>"Comfortable and at the same time have own privacy for all the rooms."<footer>Airbnb guest</footer></blockquote></div>
-      <div class="usp"><h3>Brand new and spotless</h3><p>Smart toilets, digital door locks, wireless charging, a huge fridge and a fully equipped kitchen.</p><blockquote>"Super huge super new super comfortable!"<footer>Airbnb guest</footer></blockquote></div>
-      <div class="usp"><h3>Walk to Ulu Yam's food</h3><p>Ulu Yam Bharu's restaurants and convenience stores are within walking distance, so meals and supplies are easy.</p><blockquote>"Within walking distance to so many great local restaurants and convenience stores."<footer>Airbnb guest</footer></blockquote></div>
-      <div class="usp"><h3>Made for kids</h3><p>An indoor playroom, a sandplay area with a climbing dome and a paddling pool, all inside the gate.</p><blockquote>"They provide kid play zone and common area is very big."<footer>Airbnb guest</footer></blockquote></div>
-      <div class="usp"><h3>A host who answers fast</h3><p>We reply within the hour and look after every booking personally.</p><blockquote>"10 of 10 rating for the host and accommodation."<footer>Airbnb guest, group of 20</footer></blockquote></div>
+      <div class="usp"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/7dfee04d-7004-49fa-b8bf-d9b314e97545.jpeg?im_w=720" alt="The long hall"><h3>Room for everyone, no squeeze</h3><p>A long hall, a function room and a 1-acre lawn, so a big group can spread out and still be together.</p><blockquote>"Our group of 27 pax had ample space to relax and never felt cramped."<footer>Airbnb guest, group of 27</footer></blockquote></div>
+      <div class="usp"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/d0fb7b3f-330b-41ec-8c95-035e8763701a.jpeg?im_w=720" alt="An ensuite bathroom"><h3>A bathroom for every bedroom</h3><p>Six ensuite bedrooms plus three more toilets. No morning queue, and each family gets its own space.</p><blockquote>"Comfortable and at the same time have own privacy for all the rooms."<footer>Airbnb guest</footer></blockquote></div>
+      <div class="usp"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/7481fc9e-e7d6-4582-b87e-17a95477d93a.jpeg?im_w=720" alt="The living room"><h3>Brand new and spotless</h3><p>Smart toilets, digital door locks, wireless charging, a huge fridge and a fully equipped kitchen.</p><blockquote>"Super huge super new super comfortable!"<footer>Airbnb guest</footer></blockquote></div>
+      <div class="usp"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/9c42a442-54fb-4418-82b6-0d02569ac7c5.jpeg?im_w=720" alt="The villas in Ulu Yam Bharu"><h3>Walk to Ulu Yam's food</h3><p>Ulu Yam Bharu's restaurants and convenience stores are within walking distance, so meals and supplies are easy.</p><blockquote>"Within walking distance to so many great local restaurants and convenience stores."<footer>Airbnb guest</footer></blockquote></div>
+      <div class="usp"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/60ecd149-5ae0-4d06-a4a7-558bd397cba7.jpeg?im_w=720" alt="The kids' playroom"><h3>Made for kids</h3><p>An indoor playroom, a sandplay area with a climbing dome and a paddling pool, all inside the gate.</p><blockquote>"They provide kid play zone and common area is very big."<footer>Airbnb guest</footer></blockquote></div>
+      <div class="usp"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/e5fc4521-359d-47fd-8fdd-ba735b29f720.jpeg?im_w=720" alt="The villas at night"><h3>A host who answers fast</h3><p>We reply within the hour and look after every booking personally.</p><blockquote>"10 of 10 rating for the host and accommodation."<footer>Airbnb guest, group of 20</footer></blockquote></div>
     </div>
   </div>
 </section>
@@ -274,13 +308,12 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
 <section class="band" id="facilities" style="background:var(--panel)">
   <div class="wrap">
     <h2>Everything a big group needs on site</h2>
-    <ul class="tick">
-      <li>1-acre lawn with outdoor seating</li><li>BBQ grills</li><li>Karaoke</li><li>Kids' sandplay and climbing dome</li>
-      <li>Kids' indoor playroom</li><li>Kids' paddling pool</li><li>Function and dining room</li><li>Big kitchen with a huge fridge</li>
-      <li>Smart toilets</li><li>Digital door locks</li><li>Wireless phone charging</li><li>Family lounge with bookshelves</li>
-      <li>Gated compound, free parking</li><li>Wifi and a work desk</li><li>Fully air-conditioned</li><li>Filtered drinking water</li>
-      <li>Self check-in</li><li>Big white event tent (extra fee)</li>
-    </ul>
+    <div class="fac">
+      <div class="facg"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M8 21v-6l-2-3 3-2h6l3 2-2 3v6"/></svg></span><h3>For the kids</h3><ul><li>Indoor playroom</li><li>Sandplay and climbing dome</li><li>Paddling pool on the lawn</li></ul></div>
+      <div class="facg"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16"/><path d="M6 11a6 6 0 0 0 12 0"/><path d="M9 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4"/><path d="M8 17l-2 4M16 17l2 4"/></svg></span><h3>Eating and fun together</h3><ul><li>BBQ grills on the lawn</li><li>Karaoke</li><li>Function and dining room</li><li>Big kitchen with a huge fridge</li></ul></div>
+      <div class="facg"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8M21 18v-5a3 3 0 0 0-3-3H10v8"/><path d="M3 14h18"/><circle cx="6.5" cy="11" r="1.5"/></svg></span><h3>Comfort</h3><ul><li>6 ensuite bedrooms, 9 toilets</li><li>Fully air-conditioned</li><li>Smart toilets</li><li>Filtered drinking water</li></ul></div>
+      <div class="facg"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M15 8l2 2"/></svg></span><h3>Easy stay</h3><ul><li>Self check-in, digital locks</li><li>Gated compound, free parking</li><li>Wifi, work desk, wireless charging</li><li>Event tent for hire (extra fee)</li></ul></div>
+    </div>
   </div>
 </section>
 
@@ -316,7 +349,8 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
       <h2>Getting here</h2>
       <p><b>46, Taman Desa Kaloi, Hulu Yam Baharu, 44300 Batang Kali, Selangor.</b></p>
       <p>In Ulu Yam Bharu town, about an hour from Kuala Lumpur and a short drive up to Genting Highlands. Local restaurants and convenience stores are within walking distance, and the Batang Kali rivers are nearby.</p>
-      <p><a href="https://www.google.com/maps/search/?api=1&query=Twin%20Villa%20at%20ODS%20Park%20Ulu%20Yam%20Bharu">Open in Google Maps</a></p>
+      <div class="map"><iframe title="Map of Twin Villa @ ODS Park" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=3.4325992,101.6587566&z=15&output=embed"></iframe></div>
+      <p class="maplinks"><a class="btn ghost small" href="https://www.google.com/maps/dir/?api=1&destination=3.4325992,101.6587566">Directions in Google Maps</a><a class="btn ghost small" href="https://waze.com/ul?ll=3.4325992,101.6587566&navigate=yes">Open in Waze</a></p>
     </div>
     <div>
       <h2>Questions</h2>
@@ -352,6 +386,8 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     </form>
   </div>
 </section>
+
+<div class="lb" id="lb" hidden><button class="lbx" id="lbx" aria-label="Close">×</button><button class="lbn lbp" id="lbp" aria-label="Previous photo">‹</button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button class="lbn lbnx" id="lbnx" aria-label="Next photo">›</button></div>
 
 <a class="stickywa" id="stickywa" href="#book">WhatsApp for dates &amp; rates</a>
 
@@ -400,6 +436,18 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     const n=Math.min(+v("f-pax")||0,16);if(n)p.set("adults",n);
     window.open("https://www.airbnb.com/rooms/24058776"+(p.toString()?"?"+p:""),"_blank","noopener")});
   document.getElementById("f-in").addEventListener("change",e=>{const o=document.getElementById("f-out");o.min=e.target.value;if(o.value&&o.value<=e.target.value)o.value=""});
+  const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg"),lbcap=document.getElementById("lbcap");let li=0;
+  const showLb=i=>{li=(i+pics.length)%pics.length;lbimg.src=`${base}${pics[li][0]}.jpeg?im_w=1440`;lbimg.alt=pics[li][1];lbcap.textContent=`${pics[li][1]} · ${li+1}/${pics.length}`;lb.hidden=false;document.body.style.overflow="hidden"};
+  const hideLb=()=>{lb.hidden=true;document.body.style.overflow=""};
+  document.getElementById("gallery").addEventListener("click",e=>{const f=e.target.closest("figure");if(f)showLb([...f.parentNode.children].indexOf(f))});
+  document.getElementById("lbx").onclick=hideLb;document.getElementById("lbp").onclick=()=>showLb(li-1);document.getElementById("lbnx").onclick=()=>showLb(li+1);
+  lb.addEventListener("click",e=>{if(e.target===lb)hideLb()});
+  document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")hideLb();if(e.key==="ArrowRight")showLb(li+1);if(e.key==="ArrowLeft")showLb(li-1)});
+  let tx=0;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)showLb(li+(d<0?1:-1))});
+  const sticky=document.getElementById("stickywa");
+  if("IntersectionObserver" in window){new IntersectionObserver(es=>es.forEach(x=>sticky.classList.toggle("off",x.isIntersecting)),{threshold:.15}).observe(document.getElementById("book"));
+    const links=[...document.querySelectorAll("nav a[href^='#']")];const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+    links.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)io.observe(t)})}
   const today=new Date().toISOString().slice(0,10);document.getElementById("f-in").min=today;document.getElementById("f-out").min=today;
   document.getElementById("gallery").innerHTML=pics.map(([id,cap,w])=>`<figure${w?' class="wide"':''}><img loading="lazy" src="${base}${id}.jpeg?im_w=${w?960:720}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`).join("");
 }
