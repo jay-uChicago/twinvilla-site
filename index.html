@@ -327,6 +327,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
 .fest h2{margin:12px 0 10px;color:#fff}
 .fest p{margin:0 0 18px;opacity:.95}
 .fest .btn{background:#f2c230;color:#1a1a1a}
+.fest .festnote{font-size:12.5px;opacity:.8;margin:14px 0 0}
 @media(max-width:760px){.fest .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -363,7 +364,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
   </div>
 </header>
 
-<section class="fest" id="fest"><div class="wrap"><figure><img id="festimg" alt="" loading="lazy"></figure><div><span class="kick" id="festkick"></span><h2 id="festh"></h2><p id="festp"></p><a class="btn" id="festcta" target="_blank" rel="noopener"></a></div></div></section>
+<section class="fest" id="fest"><div class="wrap"><figure><img id="festimg" alt="" loading="lazy"></figure><div><span class="kick" id="festkick"></span><h2 id="festh"></h2><p id="festp"></p><a class="btn" id="festcta" target="_blank" rel="noopener"></a><p class="festnote" id="festnote"></p></div></div></section>
 
 
 <section class="band" id="why">
@@ -591,7 +592,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
       img:"img/fest-xmas.jpg",img7:"img/fest-xmas-720.jpg",alt:["Friends and family exchanging presents by a Christmas tree on the lawn in front of the villas","亲友在别墅前草坪的圣诞树旁交换礼物"]},
     cny:{kick:["Chinese New Year","新春佳节"],bar:["🧧 Now booking Chinese New Year reunions · ","🧧 新春团圆住宿预订中 · "],
       h:["Chinese New Year reunion for the whole family","新春团圆，一大家人住一起"],
-      p:["Reunion meals for 20+ in the function room, sparklers on the lawn, and a bathroom for every bedroom so nobody queues in the morning.","宴会厅坐得下 20 多人吃团圆饭，草坪上放仙女棒，每间卧室都有独立卫浴，早上不用排队。"],
+      p:["Reunion meals for 20+ in the function room, a 1-acre lawn to celebrate on, and a bathroom for every bedroom so nobody queues in the morning.","宴会厅坐得下 20 多人吃团圆饭，1 英亩草坪任你们庆祝，每间卧室都有独立卫浴，早上不用排队。"],
       cta:["Ask about Chinese New Year dates","查询新春日期"],occ:["Chinese New Year","新春"],
       img:"img/reel-night.jpg",img7:"img/reel-night-720.jpg",alt:["A family with sparklers and fireworks in front of the villas","一家人在别墅前放仙女棒和烟花"]},
     raya:{kick:["Hari Raya","开斋节"],bar:["🌙 Selamat Hari Raya! Now booking Raya stays · ","🌙 Selamat Hari Raya！开斋节住宿预订中 · "],
@@ -617,7 +618,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     document.getElementById("festbar").innerHTML=esc(t(f.bar))+"<u>"+esc(T("Check dates","查询日期"))+"</u>";
     document.getElementById("festkick").textContent=t(f.kick);document.getElementById("festh").textContent=t(f.h);document.getElementById("festp").textContent=t(f.p);
     const im=document.getElementById("festimg");im.src=f.img;im.srcset=`${f.img7} 720w, ${f.img} 1200w`;im.sizes="(max-width:760px) 100vw, 50vw";im.alt=t(f.alt);
-    const c=document.getElementById("festcta");c.textContent=t(f.cta);
+    document.getElementById("festnote").textContent=T("Photo is an illustration of how groups celebrate here. Festive decorations aren't provided, but you're welcome to bring your own.","照片为示意图，展示团体在这里庆祝的样子。别墅不提供节庆装饰，欢迎自行布置。");const c=document.getElementById("festcta");c.textContent=t(f.cta);
     c.href=wa(T(`Hi, I found Twin Villa @ ODS Park on ${src}. I'd like to check availability for ${f.occ[0]}.\nDates: \nGuests: `,`你好，我在${src==="the website"?"网站":src}上看到 Twin Villa @ ODS Park，想查询${f.occ[1]}期间的空房。\n日期：\n人数：`))};
   renderFest();
   const v=id=>document.getElementById(id).value.trim();
@@ -635,13 +636,13 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     sum.textContent=T(`${pax.value} guests use ${used} of 7 rooms${ens?`, ${ens} with their own bathroom`:""}.${spare?` ${spare} bed space${spare>1?"s":""} to spare.`:" Every bed is filled."}`,
       `${pax.value} 位住客使用 7 间房中的 ${used} 间${ens?`，其中 ${ens} 间有独立卫浴`:""}。${spare?`还剩 ${spare} 个床位。`:"床位全满。"}`)};
   pax.addEventListener("input",plan);plan();
-  const SCN=[["Morning", "早上", "Kids head straight for the playroom", "孩子一早直奔游戏室", ""], ["Midday", "中午", "Chinese New Year reunion lunch", "新年团圆午餐", ""], ["Afternoon", "下午", "Hari Raya open house on the lawn", "开斋节草坪聚会", ""], ["Evening", "傍晚", "Raya satay at sunset", "开斋节日落烤沙爹", ""], ["Night", "夜晚", "CNY sparklers and fireworks", "新年仙女棒与烟花", ""]];
+  const SCN=[["Morning", "早上", "Kids head straight for the playroom", "孩子一早直奔游戏室", ""], ["Midday", "中午", "Chinese New Year reunion lunch", "新年团圆午餐", "Illustration", "示意图"], ["Afternoon", "下午", "Hari Raya open house on the lawn", "开斋节草坪聚会", "Illustration · festive decorations not included", "示意图 · 不含节庆装饰"], ["Evening", "傍晚", "Raya satay at sunset", "开斋节日落烤沙爹", "Illustration · festive decorations not included", "示意图 · 不含节庆装饰"], ["Night", "夜晚", "Chinese New Year night on the lawn", "新年夜，一起在草坪上", "Illustration · festive decorations not included", "示意图 · 不含节庆装饰"]];
   const sl=[...document.querySelectorAll(".slides img")],bars=[...document.querySelectorAll(".reelbar li")],rt=document.querySelector(".reel .rt"),rc=document.querySelector(".reel .rc"),rcr=document.getElementById("reelcredit");let si=0,timer=null;
-  if(FK==="xmas"){SCN[4]=["Night","夜晚","Christmas under the lights","圣诞灯下交换礼物",""];const sl5=document.querySelectorAll(".slides img")[4];if(sl5){sl5.srcset="img/fest-xmas-720.jpg 720w, img/fest-xmas.jpg 1195w";sl5.src="img/fest-xmas.jpg"}}
+  if(FK==="xmas"){SCN[4]=["Night","夜晚","Christmas with the whole group","全团一起过圣诞","Illustration · festive decorations not included","示意图 · 不含节庆装饰"];const sl5=document.querySelectorAll(".slides img")[4];if(sl5){sl5.srcset="img/fest-xmas-720.jpg 720w, img/fest-xmas.jpg 1195w";sl5.src="img/fest-xmas.jpg"}}
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,DUR=4500;
   const showScene=i=>{sl.forEach((x,k)=>x.classList.toggle("on",k===i));if(sl[(i+1)%sl.length])sl[(i+1)%sl.length].loading="eager";
     bars.forEach((b,k)=>{b.classList.toggle("done",k<i);b.classList.remove("cur");});void bars[i].offsetWidth;bars[i].classList.add("cur");
-    const c=SCN[i];rt.textContent=T(c[0],c[1]);rc.textContent=T(c[2],c[3]);rcr.textContent=c[4];si=i};
+    const c=SCN[i];rt.textContent=T(c[0],c[1]);rc.textContent=T(c[2],c[3]);rcr.textContent=c[5]?T(c[4],c[5]):c[4];si=i};
   const go=i=>{clearTimeout(timer);showScene(i);if(!RM)timer=setTimeout(()=>go((i+1)%sl.length),DUR)};
   bars.forEach((b,k)=>b.querySelector("button").addEventListener("click",()=>go(k)));
   document.documentElement.style.setProperty("--dur",DUR+"ms");go(0);
