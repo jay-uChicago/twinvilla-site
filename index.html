@@ -649,13 +649,15 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
   const fmt=s=>s?new Date(s+"T00:00").toLocaleDateString(T("en-MY","zh-CN","ms-MY"),{day:"numeric",month:"short",year:"numeric"}):T("(not sure yet)","（未定）");
 
   document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a,#abnb");if(!a)return;const h=a.getAttribute("href")||"";
+    const gc=(n)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:n,title:n,event:true})}catch(_){}};
+    if(/wa\.me\//.test(h))gc(a.id==="festcta"?"tap-whatsapp-festival":a.closest("#stickywa")?"tap-whatsapp-sticky":"tap-whatsapp");else if(/^tel:/.test(h))gc("tap-call");else if(a.id==="abnb"||/airbnb\.com/.test(h))gc("tap-airbnb");
     try{if(/wa\.me\//.test(h))oaiq("measure","lead_created",{type:"customer_action"});
     else if(/^tel:/.test(h))oaiq("measure","custom",{type:"custom"},{custom_event_name:"call_tapped"});
     else if(a.id==="abnb"||/airbnb\.com/.test(h))oaiq("measure","custom",{type:"custom"},{custom_event_name:"airbnb_tapped"})}catch(_){}},true);
   document.getElementById("enq").addEventListener("submit",e=>{e.preventDefault();
     const msg=T(`Hi, I found Twin Villa @ ODS Park on ${src}.\nCheck-in: ${fmt(v("f-in"))}\nCheck-out: ${fmt(v("f-out"))}\nGuests: ${v("f-pax")||"(not sure yet)"}\nOccasion: ${v("f-occ")||"-"}\nName: ${v("f-name")||"-"}\nIs it available, and what's the rate?`,
       `你好，我在${src==="the website"?"网站":src}上看到 Twin Villa @ ODS Park。\n入住：${fmt(v("f-in"))}\n退房：${fmt(v("f-out"))}\n人数：${v("f-pax")||"（未定）"}\n场合：${v("f-occ")||"-"}\n名字：${v("f-name")||"-"}\n请问有空房吗？价格多少？`,`Hai, saya jumpa Twin Villa @ ODS Park di ${src==="the website"?"laman web":src}.\nDaftar masuk: ${fmt(v("f-in"))}\nDaftar keluar: ${fmt(v("f-out"))}\nBilangan tetamu: ${v("f-pax")||"(belum pasti)"}\nTujuan: ${v("f-occ")||"-"}\nNama: ${v("f-name")||"-"}\nAdakah masih kosong, dan berapa harganya?`);
-    try{oaiq("measure","lead_created",{type:"customer_action"})}catch(_){}location.href=wa(msg)});
+    try{oaiq("measure","lead_created",{type:"customer_action"})}catch(_){}try{window.goatcounter.count({path:"form-whatsapp",title:"form-whatsapp",event:true})}catch(_){}location.href=wa(msg)});
   const rooms=[["Suite 1","2 queen beds",4,1,"套房 1","2 张 Queen 床"],["Suite 2","2 queen beds",4,1,"套房 2","2 张 Queen 床"],["Suite 3","2 queen beds",4,1,"套房 3","2 张 Queen 床"],["Suite 5","2 queen beds",4,1,"套房 5","2 张 Queen 床"],["Suite 7 (garden wing)","1 king bed",2,1,"套房 7（花园翼）","1 张 King 床"],["Suite 8 (garden wing)","1 king bed",2,1,"套房 8（花园翼）","1 张 King 床"],["Room 6 (family room)","Sofa bed",2,0,"6 号房（家庭房）","沙发床"]];
   const pax=document.getElementById("pax"),out=document.getElementById("paxout"),grid=document.getElementById("roomgrid"),sum=document.getElementById("plansum");
   const plan=()=>{let left=+pax.value;out.textContent=left;let used=0,ens=0;
@@ -705,12 +707,13 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
   const setLang=l=>{L=l;items.forEach(([el,en,z,m])=>el.innerHTML=l==="zh"?z:l==="ms"&&m?m:en);tnodes.forEach(([n,en,z,m])=>n.textContent=l==="zh"?" "+z+" ":l==="ms"&&m?" "+m+" ":en);
     document.documentElement.lang=l==="zh"?"zh-Hans":l==="ms"?"ms":"en";document.title=titles[l];btn.value=l;
     renderGallery();plan();setWA();renderFest();showScene(si);try{localStorage.setItem("tvlang",l)}catch(e){}};
-  btn.addEventListener("change",()=>setLang(btn.value));
+  btn.addEventListener("change",()=>{setLang(btn.value);try{window.goatcounter.count({path:"lang-"+btn.value,title:"lang-"+btn.value,event:true})}catch(_){}});
   let pref=null;try{pref=localStorage.getItem("tvlang")}catch(e){}
   const qp=new URLSearchParams(location.search).get("lang");
   const nl=(navigator.language||"").toLowerCase();const want=["zh","en","ms"].includes(qp)?qp:pref||(nl.startsWith("zh")?"zh":/^(ms|id)/.test(nl)?"ms":"en");
   if(want!=="en")setLang(want);
 }
 </script>
+<script data-goatcounter="https://twinvilla.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
