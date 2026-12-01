@@ -589,7 +589,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
       h:["Christmas and New Year, all under one roof","圣诞与跨年，一大家人住一起"],
       p:["Book the whole villa for Christmas and New Year's Eve: room for 22, a bathroom for every bedroom, BBQ on the lawn and karaoke for the countdown.","整栋别墅包下来过圣诞和跨年：22 人同住，每间卧室都有独立卫浴，草坪烧烤，卡拉OK 一起倒数。"],
       cta:["Ask about Christmas & New Year dates","查询圣诞与跨年日期"],occ:["Christmas / New Year","圣诞 / 跨年"],
-      img:"img/fest-xmas.jpg",img7:"img/fest-xmas-720.jpg",alt:["Friends and family exchanging presents by a Christmas tree on the lawn in front of the villas","亲友在别墅前草坪的圣诞树旁交换礼物"]},
+      img:"https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/9c42a442-54fb-4418-82b6-0d02569ac7c5.jpeg?im_w=1200",img7:"https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/9c42a442-54fb-4418-82b6-0d02569ac7c5.jpeg?im_w=720",real:1,alt:["The twin villas at ODS Park","ODS Park 的双子别墅"]},
     cny:{kick:["Chinese New Year","新春佳节"],bar:["🧧 Now booking Chinese New Year reunions · ","🧧 新春团圆住宿预订中 · "],
       h:["Chinese New Year reunion for the whole family","新春团圆，一大家人住一起"],
       p:["Reunion meals for 20+ in the function room, a 1-acre lawn to celebrate on, and a bathroom for every bedroom so nobody queues in the morning.","宴会厅坐得下 20 多人吃团圆饭，1 英亩草坪任你们庆祝，每间卧室都有独立卫浴，早上不用排队。"],
@@ -618,7 +618,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     document.getElementById("festbar").innerHTML=esc(t(f.bar))+"<u>"+esc(T("Check dates","查询日期"))+"</u>";
     document.getElementById("festkick").textContent=t(f.kick);document.getElementById("festh").textContent=t(f.h);document.getElementById("festp").textContent=t(f.p);
     const im=document.getElementById("festimg");im.src=f.img;im.srcset=`${f.img7} 720w, ${f.img} 1200w`;im.sizes="(max-width:760px) 100vw, 50vw";im.alt=t(f.alt);
-    document.getElementById("festnote").textContent=T("Photo is an illustration of how groups celebrate here. Festive decorations aren't provided, but you're welcome to bring your own.","照片为示意图，展示团体在这里庆祝的样子。别墅不提供节庆装饰，欢迎自行布置。");const c=document.getElementById("festcta");c.textContent=t(f.cta);
+    document.getElementById("festnote").textContent=f.real?"":T("Photo is an illustration of how groups celebrate here. Festive decorations aren't provided, but you're welcome to bring your own.","照片为示意图，展示团体在这里庆祝的样子。别墅不提供节庆装饰，欢迎自行布置。");const c=document.getElementById("festcta");c.textContent=t(f.cta);
     c.href=wa(T(`Hi, I found Twin Villa @ ODS Park on ${src}. I'd like to check availability for ${f.occ[0]}.\nDates: \nGuests: `,`你好，我在${src==="the website"?"网站":src}上看到 Twin Villa @ ODS Park，想查询${f.occ[1]}期间的空房。\n日期：\n人数：`))};
   renderFest();
   const v=id=>document.getElementById(id).value.trim();
@@ -638,7 +638,6 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
   pax.addEventListener("input",plan);plan();
   const SCN=[["Morning", "早上", "Kids head straight for the playroom", "孩子一早直奔游戏室", ""], ["Midday", "中午", "Chinese New Year reunion lunch", "新年团圆午餐", ""], ["Afternoon", "下午", "Hari Raya open house on the lawn", "开斋节草坪聚会", "Illustration · festive decorations not included", "示意图 · 不含节庆装饰"], ["Evening", "傍晚", "Raya satay at sunset", "开斋节日落烤沙爹", "Illustration · festive decorations not included", "示意图 · 不含节庆装饰"], ["Night", "夜晚", "Chinese New Year night on the lawn", "新年夜，一起在草坪上", "Illustration · festive decorations not included", "示意图 · 不含节庆装饰"]];
   const sl=[...document.querySelectorAll(".slides img")],bars=[...document.querySelectorAll(".reelbar li")],rt=document.querySelector(".reel .rt"),rc=document.querySelector(".reel .rc"),rcr=document.getElementById("reelcredit");let si=0,timer=null;
-  if(FK==="xmas"){SCN[4]=["Night","夜晚","Christmas with the whole group","全团一起过圣诞","Illustration · festive decorations not included","示意图 · 不含节庆装饰"];const sl5=document.querySelectorAll(".slides img")[4];if(sl5){sl5.srcset="img/fest-xmas-720.jpg 720w, img/fest-xmas.jpg 1195w";sl5.src="img/fest-xmas.jpg"}}
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,DUR=4500;
   const showScene=i=>{sl.forEach((x,k)=>x.classList.toggle("on",k===i));if(sl[(i+1)%sl.length])sl[(i+1)%sl.length].loading="eager";
     bars.forEach((b,k)=>{b.classList.toggle("done",k<i);b.classList.remove("cur");});void bars[i].offsetWidth;bars[i].classList.add("cur");
