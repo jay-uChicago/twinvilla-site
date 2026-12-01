@@ -93,6 +93,55 @@ ul.tick{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:re
 ul.tick li{padding-left:28px;position:relative}
 ul.tick li::before{content:"";position:absolute;left:0;top:.35em;width:16px;height:16px;border-radius:50%;background:var(--leaf);box-shadow:inset 0 0 0 4px var(--panel)}
 .occ h3{color:var(--leaf)}
+.cinema{position:relative;overflow:hidden;min-height:min(88svh,760px);display:flex;align-items:flex-end;padding-top:clamp(120px,22vh,220px)}
+.cinema>.wrap{position:relative;z-index:2;width:100%}
+.slides{position:absolute;inset:0;z-index:0;background:#0f3d2e}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
+.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.cinema::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,30,22,.25) 0%,rgba(8,30,22,.55) 45%,rgba(8,30,22,.92) 100%)}
+.cinema h1{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.cinema .facts{background:rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.cinema .facts div{background:rgba(15,61,46,.72)}
+.day{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:d;position:relative}
+.day li{position:relative;padding-top:34px}
+.day li::before{content:"";position:absolute;top:8px;left:0;width:16px;height:16px;border-radius:50%;background:var(--durian);box-shadow:0 0 0 5px color-mix(in srgb,var(--durian) 30%,transparent)}
+.day li::after{content:"";position:absolute;top:15px;left:22px;right:-16px;height:2px;background:var(--line)}
+.day li:last-child::after{display:none}
+.day .t{font-size:14px;font-weight:800;color:var(--leaf)}
+.day h3{margin:4px 0 6px}
+.planner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.planner p{opacity:.92}
+.slider{display:flex;flex-direction:column;gap:10px;font-weight:600;margin:18px 0 6px}
+.slider output{font-family:"Young Serif",serif;font-size:44px;color:var(--durian);line-height:1}
+.slider input{width:100%;accent-color:#f2c230;height:32px}
+.plansum{font-size:17px;min-height:3em}
+.roomgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.room{border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;opacity:.45;transition:opacity .3s,background .3s}
+.room.on{opacity:1;background:rgba(255,255,255,.08)}
+.room b{font-size:15px}.room span{font-size:13px;opacity:.85}
+.room i{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.room em{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+.room em.f{background:var(--durian);border-color:var(--durian)}
+@media(max-width:860px){.day{grid-template-columns:minmax(0,1fr)}.day li::after{display:none}.planner{grid-template-columns:minmax(0,1fr)}.roomgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cinema{min-height:auto;padding-top:clamp(200px,40vh,320px)}}
+@media(prefers-reduced-motion:reduce){.slides img{transition:none;animation:none!important}}
+.proof{margin:18px 0 0;font-size:15px;opacity:.95;max-width:34em}
+.proof .stars{font-size:15px}
+.proof .who{opacity:.8;font-size:14px;white-space:nowrap}
+.reply{margin:8px 0 0;font-size:14px;opacity:.8}
+.midcta{background:var(--durian);color:#1d1600;padding-block:22px}
+.midcta .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.midcta p{margin:0;font-size:17px;max-width:44em}
+.midcta .btn{background:var(--green);color:#fff}
+.enq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px;background:rgba(255,255,255,.08);border-radius:16px;padding:20px}
+.enq label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.enq .full{grid-column:1/-1}
+.enq input,.enq select{font:16px Figtree,system-ui,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:#fff;color:#12241c;min-height:46px;width:100%}
+.enq button{justify-content:center;border:0;cursor:pointer;font:800 16px Figtree,system-ui,sans-serif}
+.enq button.ghost{border:2px solid currentColor;color:#fff}
+.enq .hint{margin:0;font-size:13px;opacity:.8}
+.stickywa{display:none}
+@media(max-width:760px){.stickywa{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;justify-content:center;align-items:center;min-height:52px;border-radius:999px;background:#25d366;color:#06301a;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}footer.site{padding-bottom:90px}.enq{grid-template-columns:minmax(0,1fr)}}
 .sub{color:var(--soft);margin:-8px 0 24px;max-width:40em}
 .usps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .usp{border-top:4px solid var(--durian);background:var(--panel);border-radius:0 0 16px 16px;padding:20px 22px;display:flex;flex-direction:column}
@@ -123,12 +172,20 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
 
 <nav><div class="wrap"><b>Twin Villa @ ODS Park</b><a href="#why">Why us</a><a href="#photos">Photos</a><a href="#rooms">Rooms</a><a href="#facilities">Facilities</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a class="btn" href="#book">Book</a></div></nav>
 
-<header class="hero band">
+<header class="hero band cinema">
+  <div class="slides" aria-hidden="true">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/9c42a442-54fb-4418-82b6-0d02569ac7c5.jpeg?im_w=1440" alt="" fetchpriority="high">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/7dfee04d-7004-49fa-b8bf-d9b314e97545.jpeg?im_w=1440" alt="" loading="lazy">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/48c28ca9-73da-474a-bfdd-4b87f0aade06.jpeg?im_w=1440" alt="" loading="lazy">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/e5fc4521-359d-47fd-8fdd-ba735b29f720.jpeg?im_w=1440" alt="" loading="lazy">
+  </div>
   <div class="wrap">
     <div>
-      <h1>A private 1-acre compound in Ulu Yam for groups of up to 22</h1>
+      <h1>Room for 22, and a bathroom for every bedroom</h1>
       <p class="lead">Brand new, spotless and big enough that nobody feels squeezed. Every bedroom has its own bathroom, the kids get a playroom and sandpit, and Ulu Yam Bharu's restaurants are a short walk from the gate.</p>
-      <div class="cta"><a class="btn" href="https://wa.me/60125930229?text=Hi%2C%20I'd%20like%20to%20check%20availability%20at%20Twin%20Villa%20%40%20ODS%20Park.%20Dates%3A%20%20Guests%3A%20">WhatsApp for dates &amp; rates</a><a class="btn ghost" href="https://www.airbnb.com/rooms/24058776">Book on Airbnb</a></div>
+      <div class="cta"><a class="btn wa" href="#book">WhatsApp for dates &amp; rates</a><a class="btn ghost" href="https://www.airbnb.com/rooms/24058776">Book on Airbnb</a></div>
+      <p class="proof"><span class="stars">★★★★★</span> <b>5.0 from every guest</b> · Airbnb Guest Favourite<br>"You really can't find value like this anywhere else." <span class="who">Mark, group of 27</span></p>
+      <p class="reply">Jean usually replies on WhatsApp within the hour.</p>
     </div>
     <div class="facts">
       <div><strong>22</strong><span>guests</span></div>
@@ -139,7 +196,6 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
   </div>
 </header>
 
-<div class="photo"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/9c42a442-54fb-4418-82b6-0d02569ac7c5.jpeg?im_w=1440" alt="The twin villas at ODS Park under a blue sky, with the gated forecourt in front" fetchpriority="high"></div>
 
 <section class="band" id="why">
   <div class="wrap">
@@ -155,6 +211,22 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     </div>
   </div>
 </section>
+
+<section class="band" id="day" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>A day at Twin Villa</h2>
+    <p class="sub">How groups spend it, from the facilities guests rate and the town on your doorstep.</p>
+    <ol class="day">
+      <li><span class="t">Morning</span><h3>Slow breakfast, busy kids</h3><p>Adults linger over breakfast in the long hall while the kids head straight for the playroom and sandpit.</p></li>
+      <li><span class="t">Midday</span><h3>Walk into town for lunch</h3><p>Ulu Yam Bharu's restaurants are within walking distance. Try the town's famous loh mee.</p></li>
+      <li><span class="t">Afternoon</span><h3>Genting, or a nap</h3><p>Genting Highlands is a short drive up the hill. Or stay put: every bedroom has its own bathroom and a comfy bed.</p></li>
+      <li><span class="t">Evening</span><h3>BBQ on the lawn</h3><p>Fire up the grills on the 1-acre lawn. There's room for everyone at one long table in the function room.</p></li>
+      <li><span class="t">Night</span><h3>Karaoke, then quiet</h3><p>Sing it out, then sleep well. Guests say it's "peaceful… quiet at night".</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="band midcta"><div class="wrap"><p><b>Have dates in mind?</b> Tell us your dates and group size. Jean will confirm availability and send the rate on WhatsApp.</p><a class="btn wa" href="#book">Check my dates</a></div></div>
 
 <section class="band" id="photos" style="background:var(--panel)">
   <div class="wrap">
@@ -183,6 +255,19 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
       </table>
       <img class="roomimg" loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/d0fb7b3f-330b-41ec-8c95-035e8763701a.jpeg?im_w=960" alt="Ensuite bathroom with rain shower and water heater">
     </div>
+  </div>
+</section>
+
+<section class="band" id="plan" style="background:var(--green);color:#fff">
+  <div class="wrap planner">
+    <div>
+      <h2>Will your group fit? Try it.</h2>
+      <p>Slide to your headcount to see where everyone sleeps, using the villa's actual rooms and beds.</p>
+      <label class="slider" for="pax">Group size <output id="paxout">18</output> guests<input type="range" id="pax" min="2" max="22" value="18"></label>
+      <p class="plansum" id="plansum"></p>
+      <a class="btn wa" href="#book">Check dates for my group</a>
+    </div>
+    <div class="roomgrid" id="roomgrid" aria-live="polite"></div>
   </div>
 </section>
 
@@ -250,12 +335,25 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
   <div class="wrap">
     <div>
       <h2>Check your dates</h2>
-      <p>Send your dates and headcount on WhatsApp for availability and the best rate, or book through Airbnb.</p>
+      <p>Fill this in and it opens WhatsApp with your message ready to send. Jean will reply with availability and the rate, usually within the hour.</p>
+      <p>Planning for Chinese New Year (6–7 Feb 2027) or the school holidays? Ask early, as big-group weekends go first.</p>
       <p class="num">+60 12-593 0229</p>
+      <p><a href="https://www.airbnb.com/rooms/24058776">Prefer Airbnb? Book there instead.</a></p>
     </div>
-    <div class="cta"><a class="btn" href="https://wa.me/60125930229?text=Hi%2C%20I'd%20like%20to%20check%20availability%20at%20Twin%20Villa%20%40%20ODS%20Park.%20Dates%3A%20%20Guests%3A%20">WhatsApp us</a><a class="btn ghost" href="https://www.airbnb.com/rooms/24058776">Airbnb</a></div>
+    <form class="enq" id="enq">
+      <label for="f-in">Check-in<input type="date" id="f-in"></label>
+      <label for="f-out">Check-out<input type="date" id="f-out"></label>
+      <label for="f-pax">Number of guests<input type="number" id="f-pax" min="1" max="22" placeholder="e.g. 18"></label>
+      <label for="f-occ">Occasion<select id="f-occ"><option value="">Choose one</option><option>Family reunion</option><option>Chinese New Year</option><option>Company retreat / team building</option><option>Birthday or celebration</option><option>Friends' getaway</option><option>Other</option></select></label>
+      <label for="f-name" class="full">Your name<input type="text" id="f-name" autocomplete="name"></label>
+      <button class="btn" type="submit">Ask Jean on WhatsApp</button>
+      <button class="btn ghost" type="button" id="abnb">Book instantly on Airbnb</button>
+      <p class="hint full">WhatsApp opens with your details filled in, and nothing is sent until you tap send. Airbnb opens the listing with your dates and group size.</p>
+    </form>
   </div>
 </section>
+
+<a class="stickywa" id="stickywa" href="#book">WhatsApp for dates &amp; rates</a>
 
 <footer class="band site"><div class="wrap"><span>Twin Villa @ ODS Park · 46, Taman Desa Kaloi, Hulu Yam Baharu, 44300 Batang Kali, Selangor</span><span>+60 12-593 0229</span></div></footer>
 
@@ -277,6 +375,32 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     ["45156cb5-17d9-40a6-a8a4-0d4eb12ec937","Kids' paddling pool on the lawn",0]
   ];
   const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const ref=(document.referrer||"")+" "+location.search;
+  const src=/chatgpt|openai|oppref|campaign_id/i.test(ref)?"ChatGPT":/google/i.test(ref)?"Google":/bing/i.test(ref)?"Bing":/facebook|instagram|fb/i.test(ref)?"Facebook/Instagram":/tiktok/i.test(ref)?"TikTok":"the website";
+  const wa=t=>"https://wa.me/60125930229?text="+encodeURIComponent(t);
+  const quick=wa(`Hi Jean, I found Twin Villa @ ODS Park on ${src}. I'd like to check availability.\nDates: \nGuests: \nOccasion: `);
+  document.querySelectorAll("a.wa,#stickywa").forEach(a=>{a.href=quick;a.target="_blank";a.rel="noopener"});
+  const v=id=>document.getElementById(id).value.trim();
+  const fmt=s=>s?new Date(s+"T00:00").toLocaleDateString("en-MY",{day:"numeric",month:"short",year:"numeric"}):"(not sure yet)";
+  document.getElementById("enq").addEventListener("submit",e=>{e.preventDefault();
+    const msg=`Hi Jean, I found Twin Villa @ ODS Park on ${src}.\nCheck-in: ${fmt(v("f-in"))}\nCheck-out: ${fmt(v("f-out"))}\nGuests: ${v("f-pax")||"(not sure yet)"}\nOccasion: ${v("f-occ")||"-"}\nName: ${v("f-name")||"-"}\nIs it available, and what's the rate?`;
+    location.href=wa(msg)});
+  const rooms=[["Bedroom 1","2 queen beds",4,1],["Bedroom 2","2 queen beds",4,1],["Bedroom 3","2 queen beds",4,1],["Bedroom 4","2 queen beds",4,1],["Bedroom 5","1 king bed",2,1],["Bedroom 6","1 king bed",2,1],["Family room","Sofa bed",2,0]];
+  const pax=document.getElementById("pax"),out=document.getElementById("paxout"),grid=document.getElementById("roomgrid"),sum=document.getElementById("plansum");
+  const plan=()=>{let left=+pax.value;out.textContent=left;let used=0,ens=0;
+    grid.innerHTML=rooms.map(([n,b,c,e])=>{const k=Math.min(c,left);left-=k;if(k){used++;ens+=e}
+      return `<div class="room${k?" on":""}"><b>${n}</b><span>${b}${e?" · ensuite":""}</span><i>${Array.from({length:c},(_,j)=>`<em class="${j<k?"f":""}"></em>`).join("")}</i></div>`}).join("");
+    const spare=22-(+pax.value);
+    sum.textContent=`${pax.value} guests use ${used} of 7 rooms${ens?`, ${ens} with their own bathroom`:""}.${spare?` ${spare} bed space${spare>1?"s":""} to spare.`:" Every bed is filled."}`};
+  pax.addEventListener("input",plan);plan();
+  const sl=[...document.querySelectorAll(".slides img")];let si=0;sl[0].classList.add("on");
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{sl[si].classList.remove("on");si=(si+1)%sl.length;sl[si].loading="eager";sl[si].classList.add("on")},5000);
+  document.getElementById("abnb").addEventListener("click",()=>{const p=new URLSearchParams();
+    if(v("f-in"))p.set("check_in",v("f-in"));if(v("f-out"))p.set("check_out",v("f-out"));
+    const n=Math.min(+v("f-pax")||0,16);if(n)p.set("adults",n);
+    window.open("https://www.airbnb.com/rooms/24058776"+(p.toString()?"?"+p:""),"_blank","noopener")});
+  document.getElementById("f-in").addEventListener("change",e=>{const o=document.getElementById("f-out");o.min=e.target.value;if(o.value&&o.value<=e.target.value)o.value=""});
+  const today=new Date().toISOString().slice(0,10);document.getElementById("f-in").min=today;document.getElementById("f-out").min=today;
   document.getElementById("gallery").innerHTML=pics.map(([id,cap,w])=>`<figure${w?' class="wide"':''}><img loading="lazy" src="${base}${id}.jpeg?im_w=${w?960:720}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`).join("");
 }
 </script>
