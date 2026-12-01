@@ -164,10 +164,15 @@ nav a.cur{opacity:1;text-decoration:underline;text-underline-offset:6px;text-dec
  body{font-size:16px}
  h2{font-size:28px;margin-bottom:12px}
  .band{padding-block:36px}
- .cinema{padding-top:34svh;padding-bottom:20px}
+ .cinema{display:block;padding:0 0 22px;min-height:0;background:var(--green)}
+ .cinema::after{display:none}
+ .slides{position:relative;inset:auto;height:auto;aspect-ratio:4/3;width:100%}
+ .slides img{transform:none!important;animation:none!important}
+ .slides::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,22,.45) 0%,rgba(8,30,22,0) 38%,rgba(8,30,22,0) 70%,rgba(15,61,46,1) 100%)}
+ .reel{top:12px;left:16px;right:16px}
+ .cinema>.wrap{padding-left:max(5vw,16px);padding-right:max(5vw,16px);margin-top:4px}
  .cinema h1{font-size:34px}
  .hero p.lead{font-size:16px;margin:12px 0 16px}
- .cinema::after{background:linear-gradient(180deg,rgba(8,30,22,.1) 0%,rgba(8,30,22,.6) 35%,rgba(8,30,22,.95) 62%)}
  .cta{flex-direction:column}.cta .btn{justify-content:center;width:100%}
  .proof{font-size:14px}
  .facts{grid-template-columns:repeat(4,minmax(0,1fr));border-radius:12px}
@@ -247,7 +252,7 @@ nav a.cur{opacity:1;text-decoration:underline;text-underline-offset:6px;text-dec
 .note{font-size:13px;color:var(--soft);margin-top:14px}
 @media(max-width:860px){.around{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.around{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);scrollbar-width:none}.around::-webkit-scrollbar{display:none}.spot{flex:0 0 78%;scroll-snap-align:start}
- .reel{top:calc(64px + env(safe-area-inset-top,0px))}.reelcap{font-size:14px;padding:7px 13px}.reelbar button span{font-size:10px}}
+ .reel{top:12px}.reelcap{font-size:14px;padding:7px 13px}.reelbar button span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.reelbar li.cur button i::after{animation:none;transform:scaleX(1)}}
 .proof{margin:18px 0 0;font-size:15px;opacity:.95;max-width:34em}
 .proof .stars{font-size:15px}
