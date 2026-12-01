@@ -303,7 +303,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
 
 <header class="hero band cinema">
   <div class="slides" aria-hidden="true">
-    <img src="img/reel-play.jpg" srcset="img/reel-play-720.jpg 720w, img/reel-play.jpg 1200w" sizes="100vw" alt="" fetchpriority="high">
+    <img src="img/reel-play.jpg" srcset="img/reel-play-720.jpg 720w, img/reel-play.jpg 1195w" sizes="100vw" alt="" fetchpriority="high">
     <img src="img/reel-lunch.jpg" srcset="img/reel-lunch-720.jpg 720w, img/reel-lunch.jpg 1195w" sizes="100vw" alt="">
     <img src="img/reel-aft.jpg" srcset="img/reel-aft-720.jpg 720w, img/reel-aft.jpg 1195w" sizes="100vw" alt="">
     <img src="img/reel-eve.jpg" srcset="img/reel-eve-720.jpg 720w, img/reel-eve.jpg 1195w" sizes="100vw" alt="">
@@ -560,7 +560,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     sum.textContent=T(`${pax.value} guests use ${used} of 7 rooms${ens?`, ${ens} with their own bathroom`:""}.${spare?` ${spare} bed space${spare>1?"s":""} to spare.`:" Every bed is filled."}`,
       `${pax.value} 位住客使用 7 间房中的 ${used} 间${ens?`，其中 ${ens} 间有独立卫浴`:""}。${spare?`还剩 ${spare} 个床位。`:"床位全满。"}`)};
   pax.addEventListener("input",plan);plan();
-  const SCN=[["Morning", "早上", "Kids head straight for the playroom", "孩子一早直奔游戏室", ""], ["Midday", "中午", "Lunch together in the function room", "全团在宴会厅一起吃午餐", ""], ["Afternoon", "下午", "Kids chasing a ball across the lawn", "孩子们在草坪上追球", ""], ["Evening", "傍晚", "BBQ at sunset by the sandpit", "日落时分在沙池旁烧烤", ""], ["Night", "夜晚", "Sparklers outside the villas", "在别墅前放仙女棒", ""]];
+  const SCN=[["Morning", "早上", "Kids head straight for the playroom", "孩子一早直奔游戏室", ""], ["Midday", "中午", "Lunch together in the function room", "全团在宴会厅一起吃午餐", ""], ["Afternoon", "下午", "Lawn games for the whole group", "全团在草坪上玩游戏", ""], ["Evening", "傍晚", "Group BBQ at sunset", "日落时分全团烧烤", ""], ["Night", "夜晚", "Sparklers outside the villas", "在别墅前放仙女棒", ""]];
   const sl=[...document.querySelectorAll(".slides img")],bars=[...document.querySelectorAll(".reelbar li")],rt=document.querySelector(".reel .rt"),rc=document.querySelector(".reel .rc"),rcr=document.getElementById("reelcredit");let si=0,timer=null;
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,DUR=4500;
   const showScene=i=>{sl.forEach((x,k)=>x.classList.toggle("on",k===i));if(sl[(i+1)%sl.length])sl[(i+1)%sl.length].loading="eager";
