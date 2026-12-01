@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+  (function (w, d, s, u) {
+    if (w.oaiq) return;
+    var q = function () { q.q.push(arguments); };
+    q.q = [];
+    w.oaiq = q;
+    var js = d.createElement(s);
+    js.async = true;
+    js.src = u;
+    var f = d.getElementsByTagName(s)[0];
+    f.parentNode.insertBefore(js, f);
+  })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+  oaiq("init", { pixelId: "5BmvTzWs756cu76MgSWksR" });
+  oaiq("measure", "page_viewed", { type: "contents" });
+</script>
 <!-- last review refresh: 2026-12-01 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -632,10 +647,15 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
   renderFest();
   const v=id=>document.getElementById(id).value.trim();
   const fmt=s=>s?new Date(s+"T00:00").toLocaleDateString(T("en-MY","zh-CN","ms-MY"),{day:"numeric",month:"short",year:"numeric"}):T("(not sure yet)","（未定）");
+
+  document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a,#abnb");if(!a)return;const h=a.getAttribute("href")||"";
+    try{if(/wa\.me\//.test(h))oaiq("measure","lead_created",{type:"customer_action"});
+    else if(/^tel:/.test(h))oaiq("measure","custom",{type:"custom"},{custom_event_name:"call_tapped"});
+    else if(a.id==="abnb"||/airbnb\.com/.test(h))oaiq("measure","custom",{type:"custom"},{custom_event_name:"airbnb_tapped"})}catch(_){}},true);
   document.getElementById("enq").addEventListener("submit",e=>{e.preventDefault();
     const msg=T(`Hi, I found Twin Villa @ ODS Park on ${src}.\nCheck-in: ${fmt(v("f-in"))}\nCheck-out: ${fmt(v("f-out"))}\nGuests: ${v("f-pax")||"(not sure yet)"}\nOccasion: ${v("f-occ")||"-"}\nName: ${v("f-name")||"-"}\nIs it available, and what's the rate?`,
       `你好，我在${src==="the website"?"网站":src}上看到 Twin Villa @ ODS Park。\n入住：${fmt(v("f-in"))}\n退房：${fmt(v("f-out"))}\n人数：${v("f-pax")||"（未定）"}\n场合：${v("f-occ")||"-"}\n名字：${v("f-name")||"-"}\n请问有空房吗？价格多少？`,`Hai, saya jumpa Twin Villa @ ODS Park di ${src==="the website"?"laman web":src}.\nDaftar masuk: ${fmt(v("f-in"))}\nDaftar keluar: ${fmt(v("f-out"))}\nBilangan tetamu: ${v("f-pax")||"(belum pasti)"}\nTujuan: ${v("f-occ")||"-"}\nNama: ${v("f-name")||"-"}\nAdakah masih kosong, dan berapa harganya?`);
-    location.href=wa(msg)});
+    try{oaiq("measure","lead_created",{type:"customer_action"})}catch(_){}location.href=wa(msg)});
   const rooms=[["Suite 1","2 queen beds",4,1,"套房 1","2 张 Queen 床"],["Suite 2","2 queen beds",4,1,"套房 2","2 张 Queen 床"],["Suite 3","2 queen beds",4,1,"套房 3","2 张 Queen 床"],["Suite 5","2 queen beds",4,1,"套房 5","2 张 Queen 床"],["Suite 7 (garden wing)","1 king bed",2,1,"套房 7（花园翼）","1 张 King 床"],["Suite 8 (garden wing)","1 king bed",2,1,"套房 8（花园翼）","1 张 King 床"],["Room 6 (family room)","Sofa bed",2,0,"6 号房（家庭房）","沙发床"]];
   const pax=document.getElementById("pax"),out=document.getElementById("paxout"),grid=document.getElementById("roomgrid"),sum=document.getElementById("plansum");
   const plan=()=>{let left=+pax.value;out.textContent=left;let used=0,ens=0;
