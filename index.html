@@ -243,7 +243,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     ["45156cb5-17d9-40a6-a8a4-0d4eb12ec937","Kids' paddling pool on the lawn",0]
   ];
   const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  document.getElementById("gallery").innerHTML=pics.map(([id,cap,w])=>`<figure${w?' class="wide"':''}><img loading="lazy" src="${base}${id}.jpeg?im_w=${w?960:640}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`).join("");
+  document.getElementById("gallery").innerHTML=pics.map(([id,cap,w])=>`<figure${w?' class="wide"':''}><img loading="lazy" src="${base}${id}.jpeg?im_w=${w?960:720}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`).join("");
 }
 </script>
 </body>
