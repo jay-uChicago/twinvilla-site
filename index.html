@@ -304,7 +304,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
 :root[data-fest=raya] .festbar{background:#0b6e4f;color:#f6d36b}
 .festbar u{text-underline-offset:3px}
 .festfx{position:absolute;left:0;right:0;top:0;height:min(60vh,520px);z-index:2;pointer-events:none;overflow:hidden}
-@media(max-width:600px){.festfx{height:calc(100vw*.75)}}
+@media(max-width:600px){.festfx{height:calc(100vw*.75)}.festfx .hang svg{height:56px;width:auto}.festfx .hang[style*="right:70px"],.festfx .hang[style*="right:66px"]{right:52px!important}.festfx .moon{right:96px!important;top:6px!important}.festfx .moon svg{width:28px;height:28px}}
 .festfx .lights{position:absolute;left:-2%;right:-2%;top:-4px;height:30px}
 .festfx .snow{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 6px rgba(255,255,255,.7);animation:tvsnow linear infinite}
 @keyframes tvsnow{to{transform:translate3d(var(--dx,20px),110vh,0)}}
@@ -611,7 +611,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     const ketupat=`<svg width="44" height="90" viewBox="0 0 44 90"><line x1="22" y1="0" x2="22" y2="18" stroke="#c9a227" stroke-width="2"/><g transform="translate(22 42) rotate(45)"><rect x="-17" y="-17" width="34" height="34" rx="3" fill="#7cb342"/><path d="M-17 -6 H17 M-17 6 H17 M-6 -17 V17 M6 -17 V17" stroke="#c5e1a5" stroke-width="4"/></g><path d="M18 66 q4 14 -4 22 M26 66 q-4 14 4 22" stroke="#7cb342" stroke-width="3" fill="none"/></svg>`;
     const moon=`<svg width="40" height="40" viewBox="0 0 40 40"><path d="M27 4a16 16 0 1 0 9 26A13 13 0 0 1 27 4z" fill="#f6d36b"/></svg>`;
     if(FK==="cny")h+=`<span class="hang" style="right:16px">${lantern}</span><span class="hang" style="right:70px;animation-delay:-1.5s;transform:scale(.8)">${lantern}</span>`;
-    if(FK==="raya")h+=`<span class="hang" style="right:14px">${ketupat}</span><span class="hang" style="right:66px;animation-delay:-2s">${ketupat}</span><span style="position:absolute;right:120px;top:14px">${moon}</span>`;
+    if(FK==="raya")h+=`<span class="hang" style="right:14px">${ketupat}</span><span class="hang" style="right:66px;animation-delay:-2s">${ketupat}</span><span class="moon" style="position:absolute;right:120px;top:14px">${moon}</span>`;
     fx.innerHTML=h})();
   const renderFest=()=>{const f=FEST[FK];const t=a=>T(a[0],a[1]);
     document.getElementById("festbar").innerHTML=esc(t(f.bar))+"<u>"+esc(T("Check dates","查询日期"))+"</u>";
