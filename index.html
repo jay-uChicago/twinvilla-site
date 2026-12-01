@@ -159,6 +159,43 @@ nav a.cur{opacity:1;text-decoration:underline;text-underline-offset:6px;text-dec
 .stickywa{transition:opacity .25s,transform .25s}
 @media(max-width:860px){.fac{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:520px){.fac{grid-template-columns:minmax(0,1fr)}.lbn{top:auto;bottom:24px}}
+.swipe{display:none}
+@media(max-width:600px){
+ body{font-size:16px}
+ h2{font-size:28px;margin-bottom:12px}
+ .band{padding-block:36px}
+ .cinema{padding-top:34svh;padding-bottom:20px}
+ .cinema h1{font-size:34px}
+ .hero p.lead{font-size:16px;margin:12px 0 16px}
+ .cinema::after{background:linear-gradient(180deg,rgba(8,30,22,.1) 0%,rgba(8,30,22,.6) 35%,rgba(8,30,22,.95) 62%)}
+ .cta{flex-direction:column}.cta .btn{justify-content:center;width:100%}
+ .proof{font-size:14px}
+ .facts{grid-template-columns:repeat(4,minmax(0,1fr));border-radius:12px}
+ .facts div{padding:10px 6px;text-align:center}
+ .facts strong{font-size:22px}
+ .facts span{font-size:11px;line-height:1.25;display:block;margin-top:4px}
+ .swipe{display:block;font-size:14px;color:var(--soft);margin:-4px 0 12px}
+ .usps,#reviews .cols{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);scrollbar-width:none;padding-bottom:6px}
+ .usps::-webkit-scrollbar,#reviews .cols::-webkit-scrollbar{display:none}
+ .usps>.usp,#reviews .cols>.card{flex:0 0 84%;scroll-snap-align:start}
+ .day{gap:4px}.day li{padding:0 0 14px 30px}.day li::before{top:4px}
+ .midcta .btn{width:100%;justify-content:center}
+ .roomgrid{gap:8px}.room{padding:10px}
+ .slider output{font-size:38px}
+ .slider input{height:44px}
+ .slider input::-webkit-slider-thumb{width:30px;height:30px}
+ .slider input::-moz-range-thumb{width:30px;height:30px}
+ .gallery{gap:8px}.gallery figcaption{font-size:13px}
+ .map{aspect-ratio:4/3}
+ nav{padding-block:8px}nav a{padding-block:10px}
+ details summary{padding-block:6px}
+}
+@media(max-width:760px){
+ .stickywa{gap:10px;background:none;box-shadow:none;left:12px;right:12px}
+ .stickywa a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+ .stickywa .call{flex:0 0 30%;background:#fff;color:#0f3d2e}
+ .stickywa .wa{flex:1;background:#25d366;color:#06301a}
+}
 .proof{margin:18px 0 0;font-size:15px;opacity:.95;max-width:34em}
 .proof .stars{font-size:15px}
 .proof .who{opacity:.8;font-size:14px;white-space:nowrap}
@@ -175,7 +212,7 @@ nav a.cur{opacity:1;text-decoration:underline;text-underline-offset:6px;text-dec
 .enq button.ghost{border:2px solid currentColor;color:#fff}
 .enq .hint{margin:0;font-size:13px;opacity:.8}
 .stickywa{display:none}
-@media(max-width:760px){.stickywa{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;justify-content:center;align-items:center;min-height:52px;border-radius:999px;background:#25d366;color:#06301a;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}footer.site{padding-bottom:90px}.enq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.stickywa{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9}footer.site{padding-bottom:90px}.enq{grid-template-columns:minmax(0,1fr)}}
 .sub{color:var(--soft);margin:-8px 0 24px;max-width:40em}
 .usps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .usp{border-top:4px solid var(--durian);background:var(--panel);border-radius:0 0 16px 16px;padding:20px 22px;display:flex;flex-direction:column}
@@ -208,10 +245,10 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
 
 <header class="hero band cinema">
   <div class="slides" aria-hidden="true">
-    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/9c42a442-54fb-4418-82b6-0d02569ac7c5.jpeg?im_w=1440" alt="" fetchpriority="high">
-    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/7dfee04d-7004-49fa-b8bf-d9b314e97545.jpeg?im_w=1440" alt="" loading="lazy">
-    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/48c28ca9-73da-474a-bfdd-4b87f0aade06.jpeg?im_w=1440" alt="" loading="lazy">
-    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/e5fc4521-359d-47fd-8fdd-ba735b29f720.jpeg?im_w=1440" alt="" loading="lazy">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/9c42a442-54fb-4418-82b6-0d02569ac7c5.jpeg?im_w=960" srcset="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/9c42a442-54fb-4418-82b6-0d02569ac7c5.jpeg?im_w=720 720w, https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/9c42a442-54fb-4418-82b6-0d02569ac7c5.jpeg?im_w=1200 1200w, https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/9c42a442-54fb-4418-82b6-0d02569ac7c5.jpeg?im_w=1440 1440w" sizes="100vw" alt="" fetchpriority="high">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/7dfee04d-7004-49fa-b8bf-d9b314e97545.jpeg?im_w=960" srcset="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/7dfee04d-7004-49fa-b8bf-d9b314e97545.jpeg?im_w=720 720w, https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/7dfee04d-7004-49fa-b8bf-d9b314e97545.jpeg?im_w=1200 1200w, https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/7dfee04d-7004-49fa-b8bf-d9b314e97545.jpeg?im_w=1440 1440w" sizes="100vw" alt="" loading="lazy">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/48c28ca9-73da-474a-bfdd-4b87f0aade06.jpeg?im_w=960" srcset="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/48c28ca9-73da-474a-bfdd-4b87f0aade06.jpeg?im_w=720 720w, https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/48c28ca9-73da-474a-bfdd-4b87f0aade06.jpeg?im_w=1200 1200w, https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/48c28ca9-73da-474a-bfdd-4b87f0aade06.jpeg?im_w=1440 1440w" sizes="100vw" alt="" loading="lazy">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/e5fc4521-359d-47fd-8fdd-ba735b29f720.jpeg?im_w=960" srcset="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/e5fc4521-359d-47fd-8fdd-ba735b29f720.jpeg?im_w=720 720w, https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/e5fc4521-359d-47fd-8fdd-ba735b29f720.jpeg?im_w=1200 1200w, https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/e5fc4521-359d-47fd-8fdd-ba735b29f720.jpeg?im_w=1440 1440w" sizes="100vw" alt="" loading="lazy">
   </div>
   <div class="wrap">
     <div>
@@ -235,6 +272,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
   <div class="wrap">
     <h2>Why groups pick Twin Villa</h2>
     <p class="sub">In their own words: what every guest so far has rated 5 stars for.</p>
+    <p class="swipe" aria-hidden="true">Swipe to see all six →</p>
     <div class="usps">
       <div class="usp"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/7dfee04d-7004-49fa-b8bf-d9b314e97545.jpeg?im_w=720" alt="The long hall"><h3>Room for everyone, no squeeze</h3><p>A long hall, a function room and a 1-acre lawn, so a big group can spread out and still be together.</p><blockquote>"Our group of 27 pax had ample space to relax and never felt cramped."<footer>Airbnb guest, group of 27</footer></blockquote></div>
       <div class="usp"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-24058776/original/d0fb7b3f-330b-41ec-8c95-035e8763701a.jpeg?im_w=720" alt="An ensuite bathroom"><h3>A bathroom for every bedroom</h3><p>Six ensuite bedrooms plus three more toilets. No morning queue, and each family gets its own space.</p><blockquote>"Comfortable and at the same time have own privacy for all the rooms."<footer>Airbnb guest</footer></blockquote></div>
@@ -331,6 +369,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
 <section class="band" id="reviews" style="background:var(--panel)">
   <div class="wrap">
     <h2>5 stars from every guest so far</h2>
+    <p class="swipe" aria-hidden="true">Swipe for more reviews →</p>
     <p class="sub">5.0 on Airbnb, where it's a Guest Favourite in the top 10% of homes, and 5.0 on Google.</p>
     <div class="cols">
       <div class="card" style="background:var(--bg)"><div class="stars">★★★★★</div><blockquote>"It's a great property for the price. You really can't find value like this anywhere else."<footer>Airbnb guest, group of 27</footer></blockquote></div>
@@ -389,7 +428,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
 
 <div class="lb" id="lb" hidden><button class="lbx" id="lbx" aria-label="Close">×</button><button class="lbn lbp" id="lbp" aria-label="Previous photo">‹</button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button class="lbn lbnx" id="lbnx" aria-label="Next photo">›</button></div>
 
-<a class="stickywa" id="stickywa" href="#book">WhatsApp for dates &amp; rates</a>
+<div class="stickywa" id="stickywa"><a class="call" href="tel:+60125930229" aria-label="Call +60 12-593 0229">Call</a><a class="wa" href="#book">WhatsApp for dates &amp; rates</a></div>
 
 <footer class="band site"><div class="wrap"><span>Twin Villa @ ODS Park · 46, Taman Desa Kaloi, Hulu Yam Baharu, 44300 Batang Kali, Selangor</span><span>+60 12-593 0229</span></div></footer>
 
@@ -415,7 +454,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
   const src=/chatgpt|openai|oppref|campaign_id/i.test(ref)?"ChatGPT":/google/i.test(ref)?"Google":/bing/i.test(ref)?"Bing":/facebook|instagram|fb/i.test(ref)?"Facebook/Instagram":/tiktok/i.test(ref)?"TikTok":"the website";
   const wa=t=>"https://wa.me/60125930229?text="+encodeURIComponent(t);
   const quick=wa(`Hi, I found Twin Villa @ ODS Park on ${src}. I'd like to check availability.\nDates: \nGuests: \nOccasion: `);
-  document.querySelectorAll("a.wa,#stickywa").forEach(a=>{a.href=quick;a.target="_blank";a.rel="noopener"});
+  document.querySelectorAll("a.wa").forEach(a=>{a.href=quick;a.target="_blank";a.rel="noopener"});
   const v=id=>document.getElementById(id).value.trim();
   const fmt=s=>s?new Date(s+"T00:00").toLocaleDateString("en-MY",{day:"numeric",month:"short",year:"numeric"}):"(not sure yet)";
   document.getElementById("enq").addEventListener("submit",e=>{e.preventDefault();
