@@ -584,17 +584,17 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     document.querySelectorAll("a.wa").forEach(a=>{a.href=q;a.target="_blank";a.rel="noopener"})};setWA();
 
   const FEST={
-    xmas:{kick:["Christmas & New Year","圣诞与跨年"],bar:["🎄 Now booking Christmas & New Year stays for big groups → ","🎄 圣诞与跨年团体住宿，现正接受预订 → "],
+    xmas:{kick:["Christmas & New Year","圣诞与跨年"],bar:["🎄 Now booking Christmas & New Year stays · ","🎄 圣诞与跨年住宿预订中 · "],
       h:["Christmas and New Year, all under one roof","圣诞与跨年，一大家人住一起"],
       p:["Book the whole villa for Christmas and New Year's Eve: room for 22, a bathroom for every bedroom, BBQ on the lawn and karaoke for the countdown.","整栋别墅包下来过圣诞和跨年：22 人同住，每间卧室都有独立卫浴，草坪烧烤，卡拉OK 一起倒数。"],
       cta:["Ask about Christmas & New Year dates","查询圣诞与跨年日期"],occ:["Christmas / New Year","圣诞 / 跨年"],
       img:"img/fest-xmas.jpg",img7:"img/fest-xmas-720.jpg",alt:["Friends and family exchanging presents by a Christmas tree on the lawn in front of the villas","亲友在别墅前草坪的圣诞树旁交换礼物"]},
-    cny:{kick:["Chinese New Year","新春佳节"],bar:["🧧 Now booking Chinese New Year reunions → ","🧧 新春团圆住宿，现正接受预订 → "],
+    cny:{kick:["Chinese New Year","新春佳节"],bar:["🧧 Now booking Chinese New Year reunions · ","🧧 新春团圆住宿预订中 · "],
       h:["Chinese New Year reunion for the whole family","新春团圆，一大家人住一起"],
       p:["Reunion meals for 20+ in the function room, sparklers on the lawn, and a bathroom for every bedroom so nobody queues in the morning.","宴会厅坐得下 20 多人吃团圆饭，草坪上放仙女棒，每间卧室都有独立卫浴，早上不用排队。"],
       cta:["Ask about Chinese New Year dates","查询新春日期"],occ:["Chinese New Year","新春"],
       img:"img/reel-night.jpg",img7:"img/reel-night-720.jpg",alt:["A family with sparklers and fireworks in front of the villas","一家人在别墅前放仙女棒和烟花"]},
-    raya:{kick:["Hari Raya","开斋节"],bar:["🌙 Selamat Hari Raya! Now booking Raya open houses → ","🌙 Selamat Hari Raya！开斋节团体住宿现正接受预订 → "],
+    raya:{kick:["Hari Raya","开斋节"],bar:["🌙 Selamat Hari Raya! Now booking Raya stays · ","🌙 Selamat Hari Raya！开斋节住宿预订中 · "],
       h:["Balik kampung together this Hari Raya","开斋节，一大家人相聚"],
       p:["Host your Raya open house on the 1-acre lawn, fire up the BBQ for satay, and give every family its own bedroom and bathroom.","在 1 英亩草坪办开斋节开放日，烧烤沙爹，每个家庭都有自己的卧室和卫浴。"],
       cta:["Ask about Hari Raya dates","查询开斋节日期"],occ:["Hari Raya","开斋节"],
@@ -614,7 +614,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
     if(FK==="raya")h+=`<span class="hang" style="right:14px">${ketupat}</span><span class="hang" style="right:66px;animation-delay:-2s">${ketupat}</span><span style="position:absolute;right:120px;top:14px">${moon}</span>`;
     fx.innerHTML=h})();
   const renderFest=()=>{const f=FEST[FK];const t=a=>T(a[0],a[1]);
-    document.getElementById("festbar").innerHTML=esc(t(f.bar))+"<u>"+esc(t(f.cta))+"</u>";
+    document.getElementById("festbar").innerHTML=esc(t(f.bar))+"<u>"+esc(T("Check dates","查询日期"))+"</u>";
     document.getElementById("festkick").textContent=t(f.kick);document.getElementById("festh").textContent=t(f.h);document.getElementById("festp").textContent=t(f.p);
     const im=document.getElementById("festimg");im.src=f.img;im.srcset=`${f.img7} 720w, ${f.img} 1200w`;im.sizes="(max-width:760px) 100vw, 50vw";im.alt=t(f.alt);
     const c=document.getElementById("festcta");c.textContent=t(f.cta);
@@ -637,6 +637,7 @@ footer.site .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:
   pax.addEventListener("input",plan);plan();
   const SCN=[["Morning", "早上", "Kids head straight for the playroom", "孩子一早直奔游戏室", ""], ["Midday", "中午", "Chinese New Year reunion lunch", "新年团圆午餐", ""], ["Afternoon", "下午", "Hari Raya open house on the lawn", "开斋节草坪聚会", ""], ["Evening", "傍晚", "Raya satay at sunset", "开斋节日落烤沙爹", ""], ["Night", "夜晚", "CNY sparklers and fireworks", "新年仙女棒与烟花", ""]];
   const sl=[...document.querySelectorAll(".slides img")],bars=[...document.querySelectorAll(".reelbar li")],rt=document.querySelector(".reel .rt"),rc=document.querySelector(".reel .rc"),rcr=document.getElementById("reelcredit");let si=0,timer=null;
+  if(FK==="xmas"){SCN[4]=["Night","夜晚","Christmas under the lights","圣诞灯下交换礼物",""];const sl5=document.querySelectorAll(".slides img")[4];if(sl5){sl5.srcset="img/fest-xmas-720.jpg 720w, img/fest-xmas.jpg 1195w";sl5.src="img/fest-xmas.jpg"}}
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,DUR=4500;
   const showScene=i=>{sl.forEach((x,k)=>x.classList.toggle("on",k===i));if(sl[(i+1)%sl.length])sl[(i+1)%sl.length].loading="eager";
     bars.forEach((b,k)=>{b.classList.toggle("done",k<i);b.classList.remove("cur");});void bars[i].offsetWidth;bars[i].classList.add("cur");
